@@ -1,0 +1,43 @@
+name: Update oil prices
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 9 * * 1-5'
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch EIA daily spot data
+        env:
+          EIA_API_KEY: ${{ secrets.EIA_API_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "$EIA_API_KEY" ]; then echo "EIA_API_KEY secret is missing"; exit 1; fi
+          fetch_series() {
+            local series="$1"
+            curl -fsSG 'https://api.eia.gov/v2/petroleum/pri/spt/data/' \
+              --data-urlencode "api_key=$EIA_API_KEY" \
+              --data-urlencode 'frequency=daily' \
+              --data-urlencode 'data[0]=value' \
+              --data-urlencode "facets[series][]=$series" \
+              --data-urlencode 'sort[0][column]=period' \
+              --data-urlencode 'sort[0][direction]=desc' \
+              --data-urlencode 'length=1'
+          }
+          BRENT="$(fetch_series RBRTE)"
+          WTI="$(fetch_series RWTC)"
+          jq -n --argjson b "$BRENT" --argjson w "$WTI" --arg updated "$(date -u +%FT%TZ)" '
+            def row($x): $x.response.data[0] // error("EIA returned no observation");
+            {source:"U.S. Energy Information Administration (EIA), Petroleum Spot Prices",
+             updatedAt:$updated,
+             brent:{date:row($b).period,value:(row($b).value|tonumber),unit:"USD/barrel"},
+             wti:{date:row($w).period,value:(row($w).value|tonumber),unit:"USD/barrel"}}' > oil-data.json
+      - name: Commit updated data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add oil-data.json
+          git diff --cached --quiet || (git commit -m "Update EIA oil prices" && git push)
