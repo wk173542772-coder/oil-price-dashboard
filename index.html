@@ -1,0 +1,20 @@
+Attempting to perform the InitializeDefaultDrives operation on the 'FileSystem' provider failed.
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#ed3734"><meta name="description" content="北京油价、国际原油行情与调价日历看板">
+  <title>油价日历 · 北京</title><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top"><div class="topline"><span class="brand">油价<span>日历</span></span><span class="location">⌖ 北京 <small>⌄</small></span><button class="icon" aria-label="分享" title="分享" onclick="navigator.share?.({title:document.title,url:location.href})">↗</button><button class="icon" aria-label="数据说明" title="数据说明" onclick="document.querySelector('#sources').scrollIntoView({behavior:'smooth'})">ⓘ</button></div>
+<div class="intro"><div><div class="eyebrow">BEIJING · OIL PRICE</div><h1>今天加油，先看一眼。</h1><p>北京成品油价格 · 国际原油行情 · 调价日历</p></div><div class="updated"><span class="dot"></span>价格数据以官方公告为准</div></div></header>
+<main>
+<section class="card current"><div class="section-head"><div><i></i><h2>北京最新油价</h2></div><span class="date">官方数据待接入</span></div><div class="fuel-grid" id="fuels"></div><p class="footnote">单位：元/升 · 具体以加油站明码标价为准</p></section>
+<section class="card countdown"><div class="section-head"><div><i></i><h2>调价日历</h2></div><span class="tag">每 10 个工作日一轮</span></div><div class="forecast"><div><span class="muted">本轮走势</span><strong class="estimate">等待行情数据</strong><small>预测不代表官方调价结果</small></div><div class="dial"><b>—</b><span>天</span></div><div class="next"><span class="muted">下一调价窗口</span><strong>以官方日历为准</strong><small>公布后在此显示调整结果</small></div></div><div class="notice">调价前提示会显示在这里　·　官方公告发布后更新实际涨跌</div></section>
+<section class="card market"><div class="section-head"><div><i></i><h2>国际原油行情</h2></div><span class="tag">新数据发布后更新</span></div><div class="benchmarks"><article><span>BRENT · 布伦特</span><b>— <small>美元/桶</small></b><em>等待行情源接入</em></article><article><span>WTI · 西德克萨斯中质油</span><b>— <small>美元/桶</small></b><em>等待行情源接入</em></article></div><div class="chart-wrap"><div class="chart-label"><b>油价走势</b><div class="pills"><button class="selected" data-range="5">5期</button><button data-range="10">10期</button><button data-range="20">20期</button></div></div><div class="chart-empty"><div class="spark">⌁</div><span>接入可靠行情源后显示价格走势</span></div></div><p class="footnote">行情更新频率和延迟取决于数据供应方；页面将标明来源、更新时间及是否延迟。</p></section>
+<section class="card history"><div class="section-head"><div><i></i><h2>油价历史</h2></div><span class="tag">北京</span></div><nav class="tabs" id="tabs"><button class="active">92#汽油</button><button>95#汽油</button><button>98#汽油</button><button>0#柴油</button></nav><div class="history-empty">接入北京市发改委公告后，展示历次价格与每升涨跌。</div><a class="official" href="https://fgw.beijing.gov.cn/" target="_blank" rel="noreferrer">查看北京市发展和改革委员会公告 ↗</a></section>
+<section class="sources" id="sources"><div><b>数据来源与说明</b><p>北京官方价格：北京市发展和改革委员会。调价机制：国家发展改革委规定按国际市场原油价格变化每 10 个工作日调整。国际基准：布伦特、WTI。估算与正式公布结果分开呈现。</p></div><a href="https://www.ice.com/oil" target="_blank" rel="noreferrer">ICE 行情说明 ↗</a><a href="https://zfxxgk.ndrc.gov.cn/web/iteminfo.jsp?id=19805" target="_blank" rel="noreferrer">国家发改委机制 ↗</a></section>
+</main><footer><span>油价日历</span><span>数据接入完成后展示实时更新状态</span></footer>
+<script src="app.js"></script></body></html>
+
