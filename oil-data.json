@@ -1,6 +1,6 @@
 {
-  "source": "EIA（日度现货，USD/桶）；北京价格按北京市发改委调价公告及第三方价格列表整理",
-  "updatedAt": "2026-12-15T00:00:00Z",
+  "source": "EIA（日度现货，USD/桶）；北京价格据北京市发改委公告及公开零售价格资料整理",
+  "updatedAt": "2026-12-15T08:00:00Z",
   "brent": {
     "date": "2026-12-08",
     "value": 101.36,
@@ -11,9 +11,18 @@
     "value": 84.21,
     "unit": "USD/barrel"
   },
+  "brentHistory": [],
+  "forecast": {
+    "window": "2026-12-24T24:00:00+08:00",
+    "direction": "预计下调",
+    "gasolinePerLitre": -0.26,
+    "dieselPerLitre": -0.26,
+    "estimateDate": "2026-12-15",
+    "basis": "机构周期测算，非官方结果"
+  },
   "beijing": {
     "date": "2026-12-10",
-    "source": "第三方公开价格列表；最新官方公告（2026-11-26）前后价格一致",
+    "note": "北京市发改委12月10日宣布本轮不作调整；该价格沿用11月26日调价结果。",
     "officialUrl": "https://fgw.beijing.gov.cn/fgwzwgk/2024zcwj/bwqtwj/202611/t20261126_4958701.htm",
     "products": [
       {
