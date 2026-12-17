@@ -6,7 +6,7 @@ import time
 import urllib.error
 import urllib.request
 import urllib.parse
-from datetime import datetime, timezone
+from datetime import datetime, timezone, time as clock_time
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -41,10 +41,17 @@ def fetch_daily(symbol):
             timestamps = result.get("timestamp", [])
             closes = result["indicators"]["quote"][0].get("close", [])
             rows = {}
+            local_now = datetime.now(zone)
+            # Yahoo may expose an unfinished bar for today's session before settlement.
+            cutoff_hour = 21 if "London" in zone.key else 18
+            allow_today = local_now.time() >= clock_time(cutoff_hour)
             for stamp, close in zip(timestamps, closes):
                 if close is None:
                     continue
-                day = datetime.fromtimestamp(stamp, timezone.utc).astimezone(zone).date().isoformat()
+                session_day = datetime.fromtimestamp(stamp, timezone.utc).astimezone(zone).date()
+                if session_day >= local_now.date() and not allow_today:
+                    continue
+                day = session_day.isoformat()
                 rows[day] = round(float(close), 2)
             if not rows:
                 raise ValueError("No daily closes returned for " + symbol)
