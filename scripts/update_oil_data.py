@@ -96,9 +96,11 @@ def main():
         prior_mean = statistics.mean((row["brent"] + row["wti"]) / 2 for row in prior)
         recent_mean = statistics.mean((row["brent"] + row["wti"]) / 2 for row in recent)
         change_pct = (recent_mean / prior_mean - 1) * 100 if prior_mean else 0
-        direction = "下行倾向" if change_pct < -0.05 else "上行倾向" if change_pct > 0.05 else "趋于持平"
+        gasoline_92_change = round(change_pct * 0.04, 2)
+        direction = "预计下调" if gasoline_92_change < 0 else "预计上调" if gasoline_92_change > 0 else "预计持平"
         forecast = {
             "direction": direction,
+            "gasoline92PerLitre": gasoline_92_change,
             "changePercent": round(change_pct, 2),
             "currentMean": round(recent_mean, 2),
             "previousMean": round(prior_mean, 2),
