@@ -5,6 +5,7 @@ import statistics
 import time
 import urllib.error
 import urllib.request
+import urllib.parse
 from datetime import datetime, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
@@ -20,7 +21,7 @@ SYMBOLS = {
 def fetch_daily(symbol):
     url = (
         "https://query1.finance.yahoo.com/v8/finance/chart/"
-        + urllib.request.quote(symbol, safe="")
+        + urllib.parse.quote(symbol, safe="")
         + "?range=3mo&interval=1d&events=history"
     )
     last_error = None
