@@ -1,9 +1,9 @@
 {
   "source": "Yahoo Finance Brent（BZ=F）与WTI（CL=F）近月连续期货日收盘价；北京时间每日早间更新，非实时",
-  "updatedAt": "2026-12-17T09:37:55Z",
+  "updatedAt": "2026-12-17T09:38:13Z",
   "brent": {
     "date": "2026-12-17",
-    "value": 85.97,
+    "value": 86.05,
     "unit": "USD/barrel",
     "source": "Yahoo Finance daily futures close",
     "sourceUrl": "https://finance.yahoo.com/quote/BZ%3DF/history/",
@@ -11,7 +11,7 @@
   },
   "wti": {
     "date": "2026-12-17",
-    "value": 79.37,
+    "value": 79.42,
     "unit": "USD/barrel",
     "source": "Yahoo Finance daily futures close",
     "sourceUrl": "https://finance.yahoo.com/quote/CL%3DF/history/",
@@ -20,8 +20,8 @@
   "brentHistory": [],
   "forecast": {
     "direction": "下行倾向",
-    "changePercent": -5.31,
-    "currentMean": 83.82,
+    "changePercent": -5.3,
+    "currentMean": 83.83,
     "previousMean": 88.52,
     "estimateDate": "2026-12-17",
     "basis": "近10个交易日Brent与WTI日收盘均价，对比前10个交易日；仅作趋势参考"
@@ -799,8 +799,8 @@
     },
     {
       "date": "2026-12-17",
-      "brent": 85.97,
-      "wti": 79.37
+      "brent": 86.05,
+      "wti": 79.42
     }
   ]
 }
