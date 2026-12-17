@@ -108,7 +108,18 @@ def main():
             "basis": "近10个交易日Brent与WTI日收盘均价，对比前10个交易日；仅作趋势参考",
         }
 
-    data["source"] = "Yahoo Finance Brent（BZ=F）与WTI（CL=F）近月连续期货日收盘价；交易日结算数据到齐后更新，非实时"
+    source_text = "Yahoo Finance Brent（BZ=F）与WTI（CL=F）近月连续期货日收盘价；交易日结算数据到齐后更新，非实时"
+    if (
+        data.get("brent", {}).get("date") == quotes["brent"]["date"]
+        and data.get("brent", {}).get("value") == quotes["brent"]["value"]
+        and data.get("wti", {}).get("date") == quotes["wti"]["date"]
+        and data.get("wti", {}).get("value") == quotes["wti"]["value"]
+        and data.get("forecast") == forecast
+        and data.get("source") == source_text
+    ):
+        print("No new completed session; keeping existing published data.")
+        return
+    data["source"] = source_text
     data["updatedAt"] = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
     data["brent"] = quotes["brent"]
     data["wti"] = quotes["wti"]
