@@ -2,11 +2,12 @@ name: Refresh daily Brent and WTI closes
 
 on:
   schedule:
-    - cron: "30 23 * * 1-5"
+    - cron: "30 23 * * 0-4"
   workflow_dispatch:
   push:
     paths:
       - "scripts/update_oil_data.py"
+      - ".github/workflows/update-oil-closes.yml"
 
 permissions:
   contents: write
