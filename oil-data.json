@@ -1,6 +1,6 @@
 {
   "source": "Yahoo Finance Brent（BZ=F）与WTI（CL=F）近月连续期货日收盘价；交易日结算数据到齐后更新，非实时",
-  "updatedAt": "2026-12-17T09:44:35Z",
+  "updatedAt": "2026-12-17T09:45:36Z",
   "brent": {
     "date": "2026-12-16",
     "value": 86.18,
