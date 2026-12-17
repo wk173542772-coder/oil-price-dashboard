@@ -106,7 +106,7 @@ def main():
             "basis": "近10个交易日Brent与WTI日收盘均价，对比前10个交易日；仅作趋势参考",
         }
 
-    data["source"] = "Yahoo Finance Brent（BZ=F）与WTI（CL=F）近月连续期货日收盘价；北京时间每日早间更新，非实时"
+    data["source"] = "Yahoo Finance Brent（BZ=F）与WTI（CL=F）近月连续期货日收盘价；交易日结算数据到齐后更新，非实时"
     data["updatedAt"] = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
     data["brent"] = quotes["brent"]
     data["wti"] = quotes["wti"]
