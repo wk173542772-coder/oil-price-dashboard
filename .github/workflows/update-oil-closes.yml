@@ -2,7 +2,7 @@ name: Refresh daily Brent and WTI closes
 
 on:
   schedule:
-    - cron: "30 23 * * 0-4"
+    - cron: "30 23 * * *"
   workflow_dispatch:
   push:
     paths:
