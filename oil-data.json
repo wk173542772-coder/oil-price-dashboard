@@ -1,6 +1,6 @@
 {
   "source": "Yahoo Finance Brent（BZ=F）与WTI（CL=F）近月连续期货日收盘价；交易日结算数据到齐后更新，非实时",
-  "updatedAt": "2026-12-17T09:45:36Z",
+  "updatedAt": "2026-12-17T09:54:32Z",
   "brent": {
     "date": "2026-12-16",
     "value": 86.18,
@@ -19,7 +19,8 @@
   },
   "brentHistory": [],
   "forecast": {
-    "direction": "下行倾向",
+    "direction": "预计下调",
+    "gasoline92PerLitre": -0.18,
     "changePercent": -4.52,
     "currentMean": 84.42,
     "previousMean": 88.42,
