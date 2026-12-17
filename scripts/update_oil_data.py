@@ -1,0 +1,114 @@
+#!/usr/bin/env python3
+"""Fetch the latest daily front-month Brent and WTI futures closes from Yahoo Finance."""
+import json
+import statistics
+import time
+import urllib.error
+import urllib.request
+from datetime import datetime, timezone
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+ROOT = Path(__file__).resolve().parents[1]
+DATA_FILE = ROOT / "oil-data.json"
+SYMBOLS = {
+    "brent": ("BZ=F", "https://finance.yahoo.com/quote/BZ%3DF/history/"),
+    "wti": ("CL=F", "https://finance.yahoo.com/quote/CL%3DF/history/"),
+}
+
+
+def fetch_daily(symbol):
+    url = (
+        "https://query1.finance.yahoo.com/v8/finance/chart/"
+        + urllib.request.quote(symbol, safe="")
+        + "?range=3mo&interval=1d&events=history"
+    )
+    last_error = None
+    for host in (url, url.replace("query1.finance.yahoo.com", "query2.finance.yahoo.com")):
+        request = urllib.request.Request(
+            host,
+            headers={
+                "User-Agent": "Mozilla/5.0 oil-price-dashboard/1.0",
+                "Accept": "application/json",
+            },
+        )
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                payload = json.load(response)
+            result = payload["chart"]["result"][0]
+            zone = ZoneInfo(result["meta"].get("exchangeTimezoneName", "America/New_York"))
+            timestamps = result.get("timestamp", [])
+            closes = result["indicators"]["quote"][0].get("close", [])
+            rows = {}
+            for stamp, close in zip(timestamps, closes):
+                if close is None:
+                    continue
+                day = datetime.fromtimestamp(stamp, timezone.utc).astimezone(zone).date().isoformat()
+                rows[day] = round(float(close), 2)
+            if not rows:
+                raise ValueError("No daily closes returned for " + symbol)
+            return rows
+        except (urllib.error.URLError, TimeoutError, KeyError, IndexError, ValueError) as exc:
+            last_error = exc
+            time.sleep(1)
+    raise RuntimeError("Unable to fetch " + symbol + ": " + str(last_error))
+
+
+def main():
+    data = json.loads(DATA_FILE.read_text(encoding="utf-8"))
+    histories = {}
+    quotes = {}
+    for key, (symbol, source_url) in SYMBOLS.items():
+        rows = fetch_daily(symbol)
+        histories[key] = rows
+        latest_day = max(rows)
+        quotes[key] = {
+            "date": latest_day,
+            "value": rows[latest_day],
+            "unit": "USD/barrel",
+            "source": "Yahoo Finance daily futures close",
+            "sourceUrl": source_url,
+            "contract": "front-month continuous futures",
+        }
+
+    shared_dates = sorted(set(histories["brent"]) & set(histories["wti"]))
+    close_history = [
+        {
+            "date": day,
+            "brent": histories["brent"][day],
+            "wti": histories["wti"][day],
+        }
+        for day in shared_dates
+    ][-60:]
+
+    forecast = None
+    if len(close_history) >= 20:
+        prior = close_history[-20:-10]
+        recent = close_history[-10:]
+        prior_mean = statistics.mean((row["brent"] + row["wti"]) / 2 for row in prior)
+        recent_mean = statistics.mean((row["brent"] + row["wti"]) / 2 for row in recent)
+        change_pct = (recent_mean / prior_mean - 1) * 100 if prior_mean else 0
+        direction = "下行倾向" if change_pct < -0.05 else "上行倾向" if change_pct > 0.05 else "趋于持平"
+        forecast = {
+            "direction": direction,
+            "changePercent": round(change_pct, 2),
+            "currentMean": round(recent_mean, 2),
+            "previousMean": round(prior_mean, 2),
+            "estimateDate": close_history[-1]["date"],
+            "basis": "近10个交易日Brent与WTI日收盘均价，对比前10个交易日；仅作趋势参考",
+        }
+
+    data["source"] = "Yahoo Finance Brent（BZ=F）与WTI（CL=F）近月连续期货日收盘价；北京时间每日早间更新，非实时"
+    data["updatedAt"] = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
+    data["brent"] = quotes["brent"]
+    data["wti"] = quotes["wti"]
+    data["closeHistory"] = close_history
+    data["forecast"] = forecast
+    DATA_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print("Updated Brent " + quotes["brent"]["date"] + " $" + str(quotes["brent"]["value"]) +
+          "; WTI " + quotes["wti"]["date"] + " $" + str(quotes["wti"]["value"]) +
+          "; matched sessions=" + str(len(close_history)))
+
+
+if __name__ == "__main__":
+    main()
