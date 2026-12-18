@@ -1,1 +1,11 @@
 .oil-chart{width:100%;min-height:220px;overflow:hidden;margin-top:14px}.oil-chart svg{display:block;width:100%;height:auto;min-height:210px}.chart-caption{font-size:11px;color:#92959a;text-align:right;margin:4px 0 10px}.chart-legend{justify-content:flex-end;gap:8px;margin:10px 0}.legend{border:0;background:#f5f5f6;color:#555;border-radius:16px;padding:7px 13px;cursor:pointer;font-size:12px}.legend[data-series=brent]{color:#ed3734}.legend[data-series=wti]{color:#2786d8}.legend.active{background:#fff;box-shadow:0 1px 7px #0002}.market-row{grid-template-columns:1fr 1fr!important}.history-row{display:grid;grid-template-columns:1.1fr repeat(4,1fr);gap:6px;padding:11px 7px;border-bottom:1px solid #eceef0;font-size:12px}.market-row{grid-template-columns:1fr 1fr!important}@media(max-width:650px){.oil-chart{min-height:180px}.oil-chart svg{min-height:175px}.history-row{font-size:10px;gap:2px;padding:9px 1px}}
+/* Refined chart controls and responsive history rows */
+.oil-chart{min-height:230px;margin-top:15px}
+.oil-chart svg{min-height:220px}
+.chart-caption{font-size:10px;line-height:1.6;color:#9299a0;margin:6px 2px 10px}
+.chart-legend{justify-content:flex-start;gap:7px;margin:12px 0}
+.legend{background:#f4f5f6;color:#545a61;border:1px solid transparent;border-radius:999px;padding:7px 12px;font-weight:550}
+.legend.active{background:#fff;border-color:#eceef0;box-shadow:0 3px 10px #1b222b0d}
+.history-row{grid-template-columns:1.15fr repeat(4,1fr);gap:8px;padding:12px 9px;border-bottom:1px solid #eff0f1;font-size:11px;color:#30343a}
+.market-row{grid-template-columns:1fr 1fr!important}
+@media(max-width:650px){.oil-chart{min-height:185px}.oil-chart svg{min-height:180px}.history-row{font-size:9px;gap:2px;padding:10px 2px}}
