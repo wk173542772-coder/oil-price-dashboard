@@ -1,28 +1,23 @@
 {
   "source": "Yahoo Finance Brent（BZ=F）、WTI（CL=F）近月期货及美元兑人民币日收盘价；结算数据到齐后更新，非实时",
-  "updatedAt": "2026-12-18T07:13:50Z",
+  "updatedAt": "2026-12-18T23:58:55Z",
   "brent": {
-    "date": "2026-12-17",
-    "value": 89.66,
+    "date": "2026-12-18",
+    "value": 88.23,
     "unit": "USD/barrel",
     "source": "Yahoo Finance daily futures close",
     "sourceUrl": "https://finance.yahoo.com/quote/BZ%3DF/history/",
     "contract": "front-month continuous futures"
   },
   "wti": {
-    "date": "2026-12-17",
-    "value": 81.51,
+    "date": "2026-12-18",
+    "value": 81.05,
     "unit": "USD/barrel",
     "source": "Yahoo Finance daily futures close",
     "sourceUrl": "https://finance.yahoo.com/quote/CL%3DF/history/",
     "contract": "front-month continuous futures"
   },
   "brentHistory": [
-    {
-      "date": "2026-09-24",
-      "brent": 106.6,
-      "wti": 94.61
-    },
     {
       "date": "2026-09-25",
       "brent": 104.32,
@@ -317,18 +312,23 @@
       "date": "2026-12-17",
       "brent": 89.66,
       "wti": 81.51
+    },
+    {
+      "date": "2026-12-18",
+      "brent": 88.23,
+      "wti": 81.05
     }
   ],
   "forecast": {
     "direction": "预计下调",
-    "gasoline92PerLitre": -0.16,
-    "gasolineYuanPerTonne": -217,
-    "exchangeRate": 6.71,
-    "exchangeRateDate": "2026-12-17",
-    "changePercent": -4.98,
-    "currentMean": 84.12,
-    "previousMean": 88.52,
-    "estimateDate": "2026-12-17",
+    "gasoline92PerLitre": -0.17,
+    "gasolineYuanPerTonne": -229,
+    "exchangeRate": 6.7,
+    "exchangeRateDate": "2026-12-18",
+    "changePercent": -5.27,
+    "currentMean": 83.84,
+    "previousMean": 88.5,
+    "estimateDate": "2026-12-18",
     "basis": "Brent/WTI两油均价变化折算；1吨原油约7.33桶，美元兑人民币按Yahoo Finance日收盘，92号按约1350升/吨换算；不是官方一揽子计价结果"
   },
   "beijing": {
@@ -808,11 +808,6 @@
   },
   "closeHistory": [
     {
-      "date": "2026-09-24",
-      "brent": 106.6,
-      "wti": 94.61
-    },
-    {
       "date": "2026-09-25",
       "brent": 104.32,
       "wti": 92.41
@@ -1106,6 +1101,11 @@
       "date": "2026-12-17",
       "brent": 89.66,
       "wti": 81.51
+    },
+    {
+      "date": "2026-12-18",
+      "brent": 88.23,
+      "wti": 81.05
     }
   ]
 }
