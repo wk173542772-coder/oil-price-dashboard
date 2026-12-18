@@ -96,19 +96,31 @@ def main():
         prior_mean = statistics.mean((row["brent"] + row["wti"]) / 2 for row in prior)
         recent_mean = statistics.mean((row["brent"] + row["wti"]) / 2 for row in recent)
         change_pct = (recent_mean / prior_mean - 1) * 100 if prior_mean else 0
-        gasoline_92_change = round(change_pct * 0.04, 2)
-        direction = "预计下调" if gasoline_92_change < 0 else "预计上调" if gasoline_92_change > 0 else "预计持平"
+        fx_history = fetch_daily("CNY=X")
+        fx_date = max(fx_history)
+        usd_cny = fx_history[fx_date]
+        usd_per_barrel_change = recent_mean - prior_mean
+        crude_yuan_per_tonne = usd_per_barrel_change * usd_cny * 7.33
+        gasoline_92_change = round(crude_yuan_per_tonne / 1350, 2)
+        if abs(crude_yuan_per_tonne) < 50:
+            direction = "预计暂不调整"
+            gasoline_92_change = 0.0
+        else:
+            direction = "预计下调" if gasoline_92_change < 0 else "预计上调" if gasoline_92_change > 0 else "预计持平"
         forecast = {
             "direction": direction,
             "gasoline92PerLitre": gasoline_92_change,
+            "gasolineYuanPerTonne": round(crude_yuan_per_tonne),
+            "exchangeRate": usd_cny,
+            "exchangeRateDate": fx_date,
             "changePercent": round(change_pct, 2),
             "currentMean": round(recent_mean, 2),
             "previousMean": round(prior_mean, 2),
             "estimateDate": close_history[-1]["date"],
-            "basis": "近10个交易日Brent与WTI日收盘均价，对比前10个交易日；仅作趋势参考",
+            "basis": "Brent/WTI两油均价变化折算；1吨原油约7.33桶，美元兑人民币按Yahoo Finance日收盘，92号按约1350升/吨换算；不是官方一揽子计价结果",
         }
 
-    source_text = "Yahoo Finance Brent（BZ=F）与WTI（CL=F）近月连续期货日收盘价；交易日结算数据到齐后更新，非实时"
+    source_text = "Yahoo Finance Brent（BZ=F）、WTI（CL=F）近月期货及美元兑人民币日收盘价；结算数据到齐后更新，非实时"
     if (
         data.get("brent", {}).get("date") == quotes["brent"]["date"]
         and data.get("brent", {}).get("value") == quotes["brent"]["value"]
