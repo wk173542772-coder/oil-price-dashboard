@@ -128,6 +128,7 @@ def main():
         and data.get("wti", {}).get("value") == quotes["wti"]["value"]
         and data.get("forecast") == forecast
         and data.get("source") == source_text
+        and data.get("brentHistory") == close_history
     ):
         print("No new completed session; keeping existing published data.")
         return
@@ -136,6 +137,7 @@ def main():
     data["brent"] = quotes["brent"]
     data["wti"] = quotes["wti"]
     data["closeHistory"] = close_history
+    data["brentHistory"] = close_history
     data["forecast"] = forecast
     DATA_FILE.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print("Updated Brent " + quotes["brent"]["date"] + " $" + str(quotes["brent"]["value"]) +
