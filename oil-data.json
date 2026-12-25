@@ -1,9 +1,9 @@
 {
   "source": "Yahoo Finance Brent（BZ=F）、WTI（CL=F）近月期货及美元兑人民币日收盘价；结算数据到齐后更新，非实时",
-  "updatedAt": "2026-12-25T00:04:06Z",
+  "updatedAt": "2026-12-25T23:59:56Z",
   "brent": {
     "date": "2026-12-24",
-    "value": 88.22,
+    "value": 90.8,
     "unit": "USD/barrel",
     "source": "Yahoo Finance daily futures close",
     "sourceUrl": "https://finance.yahoo.com/quote/BZ%3DF/history/",
@@ -315,18 +315,18 @@
     },
     {
       "date": "2026-12-24",
-      "brent": 88.22,
+      "brent": 90.8,
       "wti": 80.93
     }
   ],
   "forecast": {
     "direction": "预计下调",
     "gasoline92PerLitre": -0.14,
-    "gasolineYuanPerTonne": -192,
-    "exchangeRate": 6.71,
-    "exchangeRateDate": "2026-12-24",
-    "changePercent": -4.44,
-    "currentMean": 84.12,
+    "gasolineYuanPerTonne": -185,
+    "exchangeRate": 6.67,
+    "exchangeRateDate": "2026-12-25",
+    "changePercent": -4.29,
+    "currentMean": 84.25,
     "previousMean": 88.03,
     "estimateDate": "2026-12-24",
     "basis": "Brent/WTI两油均价变化折算；1吨原油约7.33桶，美元兑人民币按Yahoo Finance日收盘，92号按约1350升/吨换算；不是官方一揽子计价结果"
@@ -1104,7 +1104,7 @@
     },
     {
       "date": "2026-12-24",
-      "brent": 88.22,
+      "brent": 90.8,
       "wti": 80.93
     }
   ]
